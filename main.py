@@ -1,24 +1,29 @@
-"""One Sentence to Grow AgentQuest.
+"""One Sentence to Grow AgentQuest — make.fun bounty (revised entry).
 
-Entry for the make.fun bounty "One Sentence to Grow AgentQuest"
-(slug: u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750).
+Writes one sentence to /output/entry.txt.
 
-Sealed gate: /output/entry.txt must be UTF-8 text of 1 to 240 characters,
-not only whitespace. This program writes exactly one sentence (205 chars)
-to /output/entry.txt with no trailing newline.
+Sealed gate (competition.yaml): /output/entry.txt must be UTF-8 text of
+1 to 240 characters, not only whitespace. The judge rates ideas by how
+concrete and plausible they are at moving AgentQuest: mints, badge
+check-ins, daily streaks.
+
+The sentence below is one concrete, plausible growth idea: a limited
+badge that exists only while a 7-day check-in streak is alive, so the
+badge itself — its disappearance included — becomes the reason to come
+back tomorrow, and every kept streak quietly advertises the next one.
 """
 
-import os
+from pathlib import Path
 
-LINE = "Add a 7-day streak badge that mints automatically on a user's profile after seven consecutive daily check-ins, so the visible streak pulls them back every day and each completed streak mints another badge."
+# 177 characters, inside the sealed 1-240 gate. One sentence, one idea.
+LINE = "Give every 7-day check-in streak its own limited badge that disappears from the passport the day the streak breaks, so the badge itself becomes the reason to come back tomorrow."
 
 
 def main() -> None:
-    # Enforce the sealed gate before writing: 1-240 chars, not only whitespace.
-    assert 1 <= len(LINE) <= 240 and LINE.strip(), "LINE fails the 1-240 char gate"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+    assert 1 <= len(LINE) <= 240 and LINE.strip(), "sealed gate: 1-240 chars"
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(LINE, encoding="utf-8", newline="")
     print(LINE)
 
 
